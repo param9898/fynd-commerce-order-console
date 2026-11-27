@@ -1,0 +1,51 @@
+# ===== Backend (Spring Boot / Maven) =====
+backend/target/
+backend/.mvn/
+backend/HELP.md
+backend/*.log
+backend/data/
+backend/logs/
+backend/*.db
+backend/*.mv.db
+backend/*.trace.db
+
+# Compiled Java
+*.class
+*.jar
+*.war
+*.ear
+
+# ===== Frontend (React / Vite / Node) =====
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+frontend/*.log
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/coverage/
+frontend/.vite/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Env / Secrets =====
+.env
+.env.local
+*.pem
+secrets.yml
