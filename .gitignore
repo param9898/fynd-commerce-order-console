@@ -28,6 +28,7 @@ frontend/yarn-debug.log*
 frontend/yarn-error.log*
 frontend/coverage/
 frontend/.vite/
+frontend/*.tsbuildinfo
 
 # ===== IDE =====
 .idea/

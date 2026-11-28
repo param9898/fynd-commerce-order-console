@@ -1,4 +1,9 @@
-import './App.css'
+import { Route, Routes } from 'react-router-dom';
+import Navigation from './components/Navigation';
+import CataloguePage from './pages/CataloguePage';
+import OrderDetailPage from './pages/OrderDetailPage';
+import OrdersPage from './pages/OrdersPage';
+import './App.css';
 
 function App() {
   return (
@@ -6,11 +11,16 @@ function App() {
       <header>
         <h1>Commerce Order Console</h1>
       </header>
+      <Navigation />
       <main>
-        <p>Scaffolding ready. Build features here.</p>
+        <Routes>
+          <Route path="/" element={<CataloguePage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/orders/:id" element={<OrderDetailPage />} />
+        </Routes>
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

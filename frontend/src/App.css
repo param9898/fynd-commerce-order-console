@@ -8,3 +8,15 @@ header h1 {
   font-size: 1.75rem;
   margin: 0 0 1rem;
 }
+
+main h2 {
+  margin-top: 0;
+}
+
+table {
+  font-size: 0.95rem;
+}
+
+button {
+  font-size: 0.95rem;
+}
