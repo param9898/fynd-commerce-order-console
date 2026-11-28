@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { extractErrorMessage, listOrders } from '../api/client';
 import ErrorBanner from '../components/ErrorBanner';
+import Spinner from '../components/Spinner';
 import StatusBadge from '../components/StatusBadge';
 import type { OrderResponse, OrderStatus } from '../types';
 
@@ -37,6 +38,12 @@ export default function OrdersPage() {
     load();
   }
 
+  function clearSearch() {
+    setSearch('');
+    setStatus('');
+    setTimeout(load, 0);
+  }
+
   return (
     <div>
       <h2>Orders</h2>
@@ -44,32 +51,42 @@ export default function OrdersPage() {
 
       <form
         onSubmit={handleSearchSubmit}
-        style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', alignItems: 'center' }}
+        style={{
+          display: 'flex',
+          gap: '0.5rem',
+          marginBottom: '1.25rem',
+          alignItems: 'center',
+          background: 'var(--color-surface)',
+          padding: '1rem',
+          borderRadius: 'var(--radius-md)',
+          boxShadow: 'var(--shadow-sm)',
+          border: '1px solid var(--color-border)',
+        }}
       >
         <input
           type="text"
           placeholder="Search by order reference (e.g. ORD-ABCD1234)"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          style={{ padding: '6px 10px', flex: 1, border: '1px solid #ccc', borderRadius: '4px' }}
-        />
-        <button
-          type="submit"
           style={{
-            padding: '6px 14px',
-            backgroundColor: '#1565c0',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer',
+            padding: '8px 12px',
+            flex: 1,
+            border: '1px solid var(--color-border)',
+            borderRadius: 'var(--radius-sm)',
           }}
-        >
+        />
+        <button type="submit" className="btn btn-primary">
           Search
         </button>
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value as OrderStatus | '')}
-          style={{ padding: '6px 10px', border: '1px solid #ccc', borderRadius: '4px' }}
+          style={{
+            padding: '8px 12px',
+            border: '1px solid var(--color-border)',
+            borderRadius: 'var(--radius-sm)',
+            background: 'white',
+          }}
         >
           <option value="">All statuses</option>
           <option value="PLACED">Placed</option>
@@ -77,42 +94,69 @@ export default function OrdersPage() {
           <option value="SHIPPED">Shipped</option>
           <option value="CANCELLED">Cancelled</option>
         </select>
+        {(search || status) && (
+          <button
+            type="button"
+            onClick={clearSearch}
+            style={{
+              background: 'none',
+              border: '1px solid var(--color-border)',
+              color: 'var(--color-text-muted)',
+              padding: '8px 12px',
+              borderRadius: 'var(--radius-sm)',
+            }}
+          >
+            Clear
+          </button>
+        )}
       </form>
 
       {loading ? (
-        <p>Loading orders...</p>
+        <Spinner label="Loading orders..." />
       ) : orders.length === 0 ? (
-        <p style={{ color: '#888' }}>No orders found.</p>
+        <div
+          style={{
+            textAlign: 'center',
+            padding: '3rem 1rem',
+            background: 'var(--color-surface)',
+            borderRadius: 'var(--radius-md)',
+            border: '1px dashed var(--color-border)',
+            color: 'var(--color-text-muted)',
+          }}
+        >
+          <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>📭</div>
+          <p style={{ margin: 0, fontWeight: 500 }}>No orders found</p>
+          <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>
+            Try clearing filters or place an order from the catalogue.
+          </p>
+        </div>
       ) : (
-        <table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: 'white' }}>
+        <table className="table">
           <thead>
-            <tr style={{ textAlign: 'left', borderBottom: '1px solid #e0e0e0' }}>
-              <th style={{ padding: '10px' }}>Reference</th>
-              <th style={{ padding: '10px' }}>Status</th>
-              <th style={{ padding: '10px' }}>Items</th>
-              <th style={{ padding: '10px', textAlign: 'right' }}>Total</th>
-              <th style={{ padding: '10px' }}>Created</th>
+            <tr>
+              <th>Reference</th>
+              <th>Status</th>
+              <th>Items</th>
+              <th style={{ textAlign: 'right' }}>Total</th>
+              <th>Created</th>
             </tr>
           </thead>
           <tbody>
             {orders.map((order) => (
-              <tr
-                key={order.id}
-                style={{ borderBottom: '1px solid #f0f0f0' }}
-              >
-                <td style={{ padding: '10px' }}>
-                  <Link to={`/orders/${order.id}`} style={{ color: '#1565c0' }}>
+              <tr key={order.id}>
+                <td>
+                  <Link to={`/orders/${order.id}`} style={{ fontWeight: 500 }}>
                     {order.reference}
                   </Link>
                 </td>
-                <td style={{ padding: '10px' }}>
+                <td>
                   <StatusBadge status={order.status} />
                 </td>
-                <td style={{ padding: '10px' }}>{order.items.length}</td>
-                <td style={{ padding: '10px', textAlign: 'right' }}>
+                <td>{order.items.length}</td>
+                <td style={{ textAlign: 'right', fontWeight: 500 }}>
                   ₹{order.totalAmount.toFixed(2)}
                 </td>
-                <td style={{ padding: '10px', color: '#666', fontSize: '0.9rem' }}>
+                <td style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
                   {new Date(order.createdAt).toLocaleString()}
                 </td>
               </tr>

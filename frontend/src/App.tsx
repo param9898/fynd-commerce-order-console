@@ -10,6 +10,7 @@ function App() {
     <div className="app">
       <header>
         <h1>Commerce Order Console</h1>
+        <p className="subtitle">Create, track, and fulfil orders in one place.</p>
       </header>
       <Navigation />
       <main>

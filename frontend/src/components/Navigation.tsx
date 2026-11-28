@@ -2,16 +2,24 @@ import { NavLink } from 'react-router-dom';
 
 export default function Navigation() {
   const linkStyle = ({ isActive }: { isActive: boolean }) => ({
-    padding: '8px 14px',
-    marginRight: '8px',
+    padding: '10px 18px',
+    marginRight: '4px',
     textDecoration: 'none',
-    color: isActive ? '#1565c0' : '#555',
-    fontWeight: isActive ? 600 : 400,
-    borderBottom: isActive ? '2px solid #1565c0' : '2px solid transparent',
+    color: isActive ? 'var(--color-primary)' : 'var(--color-text-muted)',
+    fontWeight: isActive ? 600 : 500,
+    fontSize: '0.95rem',
+    borderBottom: isActive ? '2px solid var(--color-primary)' : '2px solid transparent',
+    transition: 'color 120ms ease, border-color 120ms ease',
   });
 
   return (
-    <nav style={{ borderBottom: '1px solid #e0e0e0', marginBottom: '1.5rem' }}>
+    <nav
+      style={{
+        borderBottom: '1px solid var(--color-border)',
+        marginBottom: '1.75rem',
+        marginTop: '0.5rem',
+      }}
+    >
       <NavLink to="/" style={linkStyle} end>
         Catalogue
       </NavLink>

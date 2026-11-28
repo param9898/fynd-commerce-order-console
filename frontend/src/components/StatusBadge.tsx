@@ -1,10 +1,10 @@
 import type { OrderStatus } from '../types';
 
-const statusColors: Record<OrderStatus, { bg: string; fg: string }> = {
-  PLACED: { bg: '#e3f2fd', fg: '#1565c0' },
-  PACKED: { bg: '#fff3e0', fg: '#ef6c00' },
-  SHIPPED: { bg: '#e8f5e9', fg: '#2e7d32' },
-  CANCELLED: { bg: '#ffebee', fg: '#c62828' },
+const statusColors: Record<OrderStatus, { bg: string; fg: string; border: string }> = {
+  PLACED: { bg: '#e3f2fd', fg: '#1565c0', border: '#bbdefb' },
+  PACKED: { bg: '#fff3e0', fg: '#ef6c00', border: '#ffe0b2' },
+  SHIPPED: { bg: '#e8f5e9', fg: '#2e7d32', border: '#c8e6c9' },
+  CANCELLED: { bg: '#ffebee', fg: '#c62828', border: '#ffcdd2' },
 };
 
 export default function StatusBadge({ status }: { status: OrderStatus }) {
@@ -13,12 +13,14 @@ export default function StatusBadge({ status }: { status: OrderStatus }) {
     <span
       style={{
         display: 'inline-block',
-        padding: '2px 10px',
-        borderRadius: '12px',
-        fontSize: '0.85rem',
+        padding: '3px 12px',
+        borderRadius: '999px',
+        fontSize: '0.78rem',
         fontWeight: 600,
+        letterSpacing: '0.04em',
         backgroundColor: colors.bg,
         color: colors.fg,
+        border: `1px solid ${colors.border}`,
       }}
     >
       {status}
